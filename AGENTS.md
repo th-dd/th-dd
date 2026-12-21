@@ -36,7 +36,7 @@ src/pages/index.astro      唯一页面：布局、全局 CSS、主题变量、�
 src/cards/profile.astro    头像卡片（studioCMS 的 User 组件，头像 import 自 public/avatar.jpg 走 sharp）
 src/cards/time.astro       实时时钟
 src/cards/about.astro      关于我（del 旧签名 + content）
-src/cards/Readme.astro     README 展示，构建期服务端抓取，带镜像回退与折叠
+src/cards/readme.astro     README 展示，构建期服务端抓取，带镜像回退与折叠
 src/cards/Hitokoto.astro   一言，v1.hitokoto.cn
 src/cards/footer.astro     页脚：年份 / 站点 / 字体 / 萌ICP备20261666号
 src/cards/links.astro      社交链接按钮——**目前未启用**（见下）
@@ -83,7 +83,7 @@ pnpm preview  # 4521，验产物
 
 本机这个仓库目前是**浅克隆**（`--unshallow` 走代理多次失败），所以别直接用 `git rebase origin/main`（会把 33 个提交逐条重放出满屏 add/add 冲突）。要跟远端：`git reset --hard origin/main` 后用 `git checkout <旧提交> -- <文件>` 取回自己的改动再提交。
 
-注意：`Readme.astro` 构建期**先读本地 `README*.md`**（内容永远与仓库一致，且不依赖网络），读不到才按镜像顺序 `fetch`。断网且本地缺文件时卡片才会渲染「加载失败」——别把这种情况当成改坏了。
+注意：`readme.astro` 构建期**先读本地 `README*.md`**（内容永远与仓库一致，且不依赖网络），读不到才按镜像顺序 `fetch`。断网且本地缺文件时卡片才会渲染「加载失败」——别把这种情况当成改坏了。
 
 构建会刷一串 `Astro.request.headers ... is not available on prerendered pages` 的 WARN：tastro 的 `useTastro(Astro.request)` 在静态页上拿不到请求头，语言回退到默认值，功能不受影响。**别为了消警告把 `output` 改成 `server`**。
 
